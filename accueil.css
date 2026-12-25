@@ -5,7 +5,7 @@
 html { height: 100%; background: #ff7094; -webkit-text-size-adjust: 100%; }
 body {
 	min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; overflow-x: hidden;
-	font: 700 17px/1.35 Fredoka, ui-rounded, system-ui, sans-serif; color: #fff; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; /* on touche le logo et les bulles : rien ne se sélectionne */
+	font: 700 17px/1.35 Fredoka, ui-rounded, system-ui, sans-serif; color: #fff; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; /* on touche les bulles : rien ne se sélectionne */
 	background: radial-gradient(90vmax 70vmax at 30% 78%, rgba(255, 237, 178, .75), transparent 70%), linear-gradient(#ff7094, #ffa8a3 52%, #ffe6bd) no-repeat;
 }
 #ciel { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
@@ -18,8 +18,7 @@ h1 { position: relative; width: 7em; font-size: min(13vw, 112px, 14vh); }
 h1::before, h1::after { content: ''; position: absolute; left: -5.96%; top: -6.45%; width: 111.93%; height: 126.88%; background: url(images/logo-ombre.webp) 0 0 / 100% 100%; animation: ombre .8s .1s backwards; }
 h1::before { mix-blend-mode: overlay; opacity: .5; }
 h1::after { opacity: .2; }
-h1 img { -webkit-touch-callout: none; position: relative; z-index: 1; display: block; width: 100%; height: auto; cursor: pointer; pointer-events: auto; animation: arrive .8s .1s backwards cubic-bezier(.3, 1.7, .5, 1), flotte 4.5s infinite ease-in-out; }
-h1 img.presse { animation: gelee .6s, flotte 4.5s infinite ease-in-out; }
+h1 img { -webkit-touch-callout: none; position: relative; z-index: 1; display: block; width: 100%; height: auto; animation: arrive .8s .1s backwards cubic-bezier(.3, 1.7, .5, 1), flotte 4.5s infinite ease-in-out; }
 /* la pastille de la bêta, collée au bas du logo comme un autocollant (Maxime, 24/12/2026) ; à retirer le jour de la sortie */
 .beta { position: absolute; z-index: 2; right: 0; bottom: 1.9em; padding: .3em .72em .26em; border: .13em solid #fff; border-radius: 9em; font-size: .25em; line-height: 1; letter-spacing: .06em; color: #fff; background: linear-gradient(#9b6bff, #6f35ee); box-shadow: 0 0 0 .15em #731052, 0 .3em 0 .1em #731052; rotate: -7deg; animation: arrive .7s .75s backwards cubic-bezier(.3, 1.7, .5, 1); }
 @keyframes arrive { from { opacity: 0; scale: .3; } }
@@ -57,4 +56,4 @@ button:focus-visible { outline: 3px solid #731052; outline-offset: 2px; }
 footer { position: relative; display: flex; flex-wrap: wrap; justify-content: center; padding: 0 12px max(12px, env(safe-area-inset-bottom)); pointer-events: none; }
 footer a { padding: 12px; font-size: 15px; color: #731052; text-decoration: none; }
 footer a:hover, footer a:focus-visible { text-decoration: underline; }
-@media (prefers-reduced-motion: reduce) { h1::before, h1::after, h1 img, h1 img.presse, .beta, .choix.oubli { animation: none; } }
+@media (prefers-reduced-motion: reduce) { h1::before, h1::after, h1 img, .beta, .choix.oubli { animation: none; } }

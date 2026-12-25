@@ -104,9 +104,6 @@
 		if (calme.matches) return
 		for (let i = bulles.length - 1; i >= 0; i--) { const b = bulles[i]; if (!b.loin && Math.hypot(b.x - e.clientX, b.y - e.clientY) < b.r * 1.05) return eclater(b) }
 	})
-	for (const l of document.querySelectorAll('h1 img')) {
-		l.addEventListener('pointerdown', () => { l.classList.remove('presse'); void l.offsetWidth; l.classList.add('presse') })
-	}
 
 	taille(); marche()
 	// le téléphone est déjà choisi quand on le reconnaît ; sur Android, Google n'ouvre la bêta qu'à l'adresse du compte Google
