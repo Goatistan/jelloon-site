@@ -115,36 +115,60 @@
 	email.addEventListener('change', ajuster); addEventListener('pageshow', ajuster); ajuster()
 	// l'inscription part d'ici : sans cela, Brevo remplace la page par sa réponse brute ({"success":true})
 	const montrer = n => { formulaire.hidden = true; document.getElementById(n).hidden = false; if (!calme.matches) feter() }
-	// l'anti-robot de Cloudflare (Turnstile, 25/12/2026) : chargé seulement quand on commence à s'inscrire, et visible seulement s'il a un doute
+	// l'anti-robot de Cloudflare (Turnstile, 25/12/2026) : son script arrive quand on commence à écrire, il ne vérifie qu'à l'envoi (rien ne bouge
+	// pendant la saisie) et ne se montre que s'il a un doute. Jamais d'attente muette : sans réponse au bout de 15 s, on le dit
 	const robot = formulaire.querySelector('.robot')
-	let jeton
-	const prouver = () => jeton ||= new Promise((oui, non) => {
-		const poser = () => turnstile.render(robot, {
-			sitekey: robot.dataset.cle, theme: 'light', language: 'en', appearance: 'interaction-only',
-			callback: oui, 'error-callback': () => { non(); return true }, 'unsupported-callback': non,
-			'before-interactive-callback': () => robot.classList.add('doute'), 'after-interactive-callback': () => robot.classList.remove('doute')
-		})
-		if (window.turnstile) return poser()
+	let script, envoi = false
+	const charger = () => script = script || new Promise((oui, non) => {
 		const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-		s.onerror = non; s.onload = poser; document.head.append(s)
-	}).catch(() => { oublier(); throw 0 })
-	const oublier = () => { jeton = null; if (window.turnstile) turnstile.remove(robot); robot.replaceChildren(); robot.classList.remove('doute') } // une preuve ne sert qu'une fois
-	formulaire.addEventListener('focusin', () => prouver().catch(() => {}), { once: true })
+		s.onload = oui; s.onerror = () => { script = null; s.remove(); non() }; document.head.append(s)
+	})
+	const montrerCase = () => {
+		petit.textContent = petit.dataset.robot; robot.scrollIntoView({ block: 'center', behavior: 'smooth' })
+		robot.classList.remove('oubli'); void robot.offsetWidth; robot.classList.add('oubli')
+	}
+	const prouver = () => new Promise((oui, non) => {
+		let minuteur, fini = false
+		const rater = () => { fini = true; clearTimeout(minuteur); non() }, attendre = () => { clearTimeout(minuteur); minuteur = setTimeout(rater, 15000) }
+		attendre()
+		charger().then(() => fini || turnstile.render(robot, {
+			sitekey: robot.dataset.cle, theme: 'light', language: 'en', appearance: 'interaction-only',
+			callback: () => { clearTimeout(minuteur); oui() }, 'error-callback': () => { rater(); return true }, 'unsupported-callback': rater,
+			'before-interactive-callback': () => { clearTimeout(minuteur); robot.classList.add('doute'); montrerCase() },
+			'after-interactive-callback': () => { robot.classList.remove('doute'); petit.textContent = promesse; attendre() }
+		})).catch(rater)
+	})
+	const oublier = () => { if (window.turnstile && robot.childElementCount) turnstile.remove(robot); robot.replaceChildren(); robot.classList.remove('doute') } // une preuve ne sert qu'une fois
+	formulaire.addEventListener('focusin', () => charger().catch(() => {}), { once: true })
+	// clavier ouvert, l'iPhone pose l'adresse du site au-dessus des touches et avale les touchers à cette hauteur (vu le 25/12/2026) : le bouton reste plus haut
+	const ecran = window.visualViewport
+	if (ecran) {
+		let repos
+		const remonter = () => {
+			if (document.activeElement !== email) return
+			const haut = ecran.pageTop - scrollY // Safari compte offsetTop depuis le haut de la page, pas de l'écran
+			const trop = bouton.getBoundingClientRect().bottom + 16 - haut - ecran.height, place = email.getBoundingClientRect().top - 12 - haut
+			if (trop > 0 && place > 0) scrollBy({ top: Math.min(trop, place), behavior: 'smooth' })
+		}
+		ecran.addEventListener('resize', () => { clearTimeout(repos); repos = setTimeout(remonter, 250) })
+	}
 	formulaire.noValidate = true
 	formulaire.addEventListener('submit', async e => {
 		e.preventDefault()
+		if (envoi) { if (robot.classList.contains('doute')) montrerCase(); return }
 		if (!email.reportValidity()) return
 		if (!choix.some(c => c.checked)) { // oublié : on le demande avec nos mots, pas ceux du navigateur
 			const z = document.querySelector('.choix'); z.classList.remove('oubli'); void z.offsetWidth; z.classList.add('oubli')
 			petit.textContent = petit.dataset.choix; choix[0].focus(); return
 		}
-		bouton.disabled = true
+		envoi = true; bouton.classList.add('attend'); bouton.setAttribute('aria-busy', 'true'); petit.textContent = promesse; email.blur()
 		try {
 			await prouver()
-			const r = await fetch(formulaire.action + '?isAjax=1', { method: 'POST', body: new FormData(formulaire) })
+			const r = await fetch(formulaire.action + '?isAjax=1', { method: 'POST', body: new FormData(formulaire), signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined })
 			if (!(await r.json()).success) throw 0
 			montrer('merci')
-		} catch { petit.textContent = petit.dataset.rate; bouton.disabled = false; oublier() }
+		} catch { petit.textContent = petit.dataset.rate; oublier() }
+		envoi = false; bouton.classList.remove('attend'); bouton.removeAttribute('aria-busy')
 	})
 	// Brevo ramène ici après le clic dans l'e-mail (?oui)
 	const retour = ['merci', 'oui'].find(n => new URLSearchParams(location.search).has(n))
