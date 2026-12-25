@@ -15,18 +15,14 @@ body::after {
 @keyframes flotte { 50% { transform: translateY(-14px); } }
 
 main { max-width: 800px; margin: 0 auto; padding: 36px 20px max(20px, env(safe-area-inset-bottom)); text-align: center; }
-/* le logo de l'accueil, en petit : 1em = 100 unités du dessin de la lettre */
-.logo { display: inline-flex; font-size: min(9vw, 52px); line-height: 0; border-radius: .4em; filter: drop-shadow(0 .1em .12em rgba(120, 20, 70, .22)); transition: scale .25s cubic-bezier(.3, 1.7, .5, 1); }
+/* le logo de l'accueil, en petit, avec son ombre */
+.logo { position: relative; display: inline-block; font-size: min(8.5vw, 44px); line-height: 0; border-radius: .4em; transition: scale .25s cubic-bezier(.3, 1.7, .5, 1); }
+.logo::before, .logo::after { content: ''; position: absolute; left: -5.96%; top: -6.45%; width: 111.93%; height: 126.88%; background: url(images/logo-ombre.webp) 0 0 / 100% 100%; }
+.logo::before { mix-blend-mode: overlay; opacity: .5; }
+.logo::after { opacity: .2; }
 .logo:hover { scale: 1.05; } .logo:active { scale: .96; }
 .logo:focus-visible { outline: 3px solid #731052; outline-offset: 6px; }
-.logo img { height: 1.76em; margin: 0 -.16em; transform: translateY(var(--y)) rotate(var(--a)); }
-.logo img:nth-child(1) { --y: .2em; --a: -9deg; }
-.logo img:nth-child(2) { --y: .08em; --a: -6deg; }
-.logo img:nth-child(3) { --y: .01em; --a: -3deg; }
-.logo img:nth-child(4) { --y: -.02em; --a: 0deg; }
-.logo img:nth-child(5) { --y: .01em; --a: 3deg; }
-.logo img:nth-child(6) { --y: .08em; --a: 6deg; }
-.logo img:nth-child(7) { --y: .2em; --a: 9deg; }
+.logo img { position: relative; z-index: 1; width: 7em; height: auto; }
 
 h1, h2, h3, footer { font-family: Fredoka, ui-rounded, system-ui, sans-serif; font-weight: 700; }
 h1 { margin: 30px 0 0; font-size: clamp(27px, 7.4vw, 38px); line-height: 1.2; color: #fff; paint-order: stroke fill; -webkit-text-stroke: .26em #731052; stroke-linejoin: round; text-wrap: balance; }

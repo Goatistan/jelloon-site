@@ -12,23 +12,19 @@ body {
 main { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(28px, 6vh, 56px); padding: 40px 20px 24px; pointer-events: none; }
 form, footer a { pointer-events: auto; }
 
-/* le logo : 1em = 100 unités du dessin de la lettre (main/lettres.lua), en arc comme dans le jeu */
-h1 { position: relative; display: flex; font-size: min(14.3vw, 118px, 19vh); filter: drop-shadow(0 .1em .12em rgba(120, 20, 70, .22)); }
-h1 span { position: relative; width: .81em; height: 1.36em; transform: translateY(var(--y)) rotate(var(--a)); }
-h1 img { position: absolute; left: 50%; top: -.2em; height: 1.76em; max-width: none; pointer-events: auto; cursor: pointer; translate: -50% 0; animation: arrive .8s calc(var(--i) * 70ms + .1s) backwards cubic-bezier(.3, 1.7, .5, 1), flotte 4.5s calc(var(--i) * -.55s) infinite ease-in-out; }
-h1 img.presse { animation: gelee .6s, flotte 4.5s calc(var(--i) * -.55s) infinite ease-in-out; }
-h1 span:nth-child(1) { --i: 0; --y: .2em; --a: -9deg; width: .76em; }
-h1 span:nth-child(2) { --i: 1; --y: .08em; --a: -6deg; width: .86em; }
-h1 span:nth-child(3) { --i: 2; --y: .01em; --a: -3deg; }
-h1 span:nth-child(4) { --i: 3; --y: -.02em; --a: 0deg; }
-h1 span:nth-child(5) { --i: 4; --y: .01em; --a: 3deg; width: 1.01em; }
-h1 span:nth-child(6) { --i: 5; --y: .08em; --a: 6deg; width: 1.01em; }
-h1 span:nth-child(7) { --i: 6; --y: .2em; --a: 9deg; width: .94em; }
+/* le logo (tools/dessins/logo) : 1em = un septième de sa largeur ; son ombre, comme dans le jeu : une incrustation (overlay), et un peu de noir */
+h1 { position: relative; width: 7em; font-size: min(13vw, 112px, 14vh); }
+h1::before, h1::after { content: ''; position: absolute; left: -5.96%; top: -6.45%; width: 111.93%; height: 126.88%; background: url(images/logo-ombre.webp) 0 0 / 100% 100%; animation: ombre .8s .1s backwards; }
+h1::before { mix-blend-mode: overlay; opacity: .5; }
+h1::after { opacity: .2; }
+h1 img { position: relative; z-index: 1; display: block; width: 100%; height: auto; cursor: pointer; pointer-events: auto; animation: arrive .8s .1s backwards cubic-bezier(.3, 1.7, .5, 1), flotte 4.5s infinite ease-in-out; }
+h1 img.presse { animation: gelee .6s, flotte 4.5s infinite ease-in-out; }
 /* la pastille de la bêta, collée au bas du logo comme un autocollant (Maxime, 24/12/2026) ; à retirer le jour de la sortie */
-.beta { position: absolute; right: -.06em; bottom: -1.35em; padding: .3em .72em .26em; border: .13em solid #fff; border-radius: 9em; font-size: .25em; line-height: 1; letter-spacing: .06em; color: #fff; background: linear-gradient(#9b6bff, #6f35ee); box-shadow: 0 0 0 .15em #731052, 0 .3em 0 .1em #731052; rotate: -7deg; animation: arrive .7s .75s backwards cubic-bezier(.3, 1.7, .5, 1); }
+.beta { position: absolute; z-index: 2; right: -.06em; bottom: .95em; padding: .3em .72em .26em; border: .13em solid #fff; border-radius: 9em; font-size: .25em; line-height: 1; letter-spacing: .06em; color: #fff; background: linear-gradient(#9b6bff, #6f35ee); box-shadow: 0 0 0 .15em #731052, 0 .3em 0 .1em #731052; rotate: -7deg; animation: arrive .7s .75s backwards cubic-bezier(.3, 1.7, .5, 1); }
 @keyframes arrive { from { opacity: 0; scale: .3; } }
+@keyframes ombre { from { opacity: 0; } }
 @keyframes flotte { 50% { transform: translateY(-.05em); } }
-@keyframes gelee { 0% { scale: 1; } 25% { scale: 1.16 .82; } 50% { scale: .9 1.12; } 75% { scale: 1.05 .96; } 100% { scale: 1; } }
+@keyframes gelee { 0% { scale: 1; } 25% { scale: 1.08 .88; } 50% { scale: .95 1.07; } 75% { scale: 1.03 .97; } 100% { scale: 1; } }
 
 form { width: 100%; max-width: 470px; text-align: center; }
 form > input[type=email], .choix, form > button { max-width: 380px; }
@@ -60,4 +56,4 @@ button:focus-visible { outline: 3px solid #731052; outline-offset: 2px; }
 footer { position: relative; display: flex; flex-wrap: wrap; justify-content: center; padding: 0 12px max(12px, env(safe-area-inset-bottom)); pointer-events: none; }
 footer a { padding: 12px; font-size: 15px; color: #731052; text-decoration: none; }
 footer a:hover, footer a:focus-visible { text-decoration: underline; }
-@media (prefers-reduced-motion: reduce) { h1 img, h1 img.presse, .beta, .choix.oubli { animation: none; } }
+@media (prefers-reduced-motion: reduce) { h1::before, h1::after, h1 img, h1 img.presse, .beta, .choix.oubli { animation: none; } }
