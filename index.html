@@ -1,34 +1,47 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jelloon : appuie, gonfle, ose</title>
-<meta name="description" content="Jelloon, le jeu de bulles qu'on gonfle soi-même. Sur iPhone, iPad et Android.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://eaf54248.sibforms.com; form-action https://eaf54248.sibforms.com; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jelloon</title>
+<meta name="description" content="Play it before everyone else.">
+<meta name="theme-color" content="#ff7094">
+<meta property="og:title" content="Jelloon">
+<meta property="og:description" content="Play it before everyone else.">
+<meta property="og:image" content="https://jelloon.com/images/accueil/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icone-192.png">
-<link rel="stylesheet" href="style.css">
+<link rel="apple-touch-icon" href="images/icone-192.png">
+<link rel="preload" href="polices/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="accueil.css">
+<script src="accueil.js" defer></script>
 </head>
 <body>
+<canvas id="ciel" aria-hidden="true"></canvas>
 <main>
-	<header class="page"><a href="./"><img src="images/icone-192.png" alt=""></a><a href="./">Jelloon</a><span class="langue"><a href="en/" hreflang="en">English</a></span></header>
-	<section class="accueil">
-		<img class="icone" src="images/jelloon.png" alt="L'icône de Jelloon">
-		<h1>Jelloon</h1>
-		<p class="accroche">Appuie. Gonfle. Ose.</p>
-		<p>Le jeu de bulles qu'on gonfle soi-même. Relie trois bulles de la même couleur, garde le doigt posé pour les faire grossir, et ne laisse pas le tas toucher la corde.</p>
-		<div class="boutons">
-			<span class="bouton bientot">App Store : bientôt</span>
-			<span class="bouton bientot">Google Play : bientôt</span>
-		</div>
-	</section>
-	<div class="carte">
-		<h2>Contact</h2>
-		<p>Une question, un souci, une idée ? Écris-nous à <a href="mailto:contact@goatistan.com">contact@goatistan.com</a>.</p>
-	</div>
-	<footer>
-		<a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions d'utilisation</a><a href="mentions-legales.html">Mentions légales</a>
-		<p>Jelloon est un jeu de Goatistan.</p>
-	</footer>
+	<h1 aria-label="Jelloon beta">
+		<span><img src="images/accueil/l0.webp" alt=""></span><span><img src="images/accueil/l1.webp" alt=""></span><span><img src="images/accueil/l2.webp" alt=""></span><span><img src="images/accueil/l3.webp" alt=""></span><span><img src="images/accueil/l4.webp" alt=""></span><span><img src="images/accueil/l5.webp" alt=""></span><span><img src="images/accueil/l6.webp" alt=""></span>
+		<b class="beta">BETA</b>
+	</h1>
+	<form action="https://eaf54248.sibforms.com/serve/MUIFAKxDOThP500kkLuEW7wz9nIJFEenBdpgX0qHgowN6S9uo6dp6DS4WwXvH471hf-9Z99eMui4B-1UEXnEeHeIBz_hgjGXHOFaXC-HqaPhb83tcoW5diUkeolpYbT-AFJ5-SO-gjmgaadRxVIod0UJQANYS6mjpPu1e7mk2SPElFnhZNhDYyI4t62eQzKXdrtTqAxJ_JplVdlEAw==" method="post">
+		<p class="grand">Play it before everyone else</p>
+		<input type="email" name="EMAIL" aria-label="Your email" placeholder="Your email" autocomplete="email" inputmode="email" maxlength="254" required>
+		<fieldset class="choix">
+			<legend>Your phone</legend>
+			<label><input type="radio" name="OS" value="iPhone" required><span>iPhone</span></label>
+			<label><input type="radio" name="OS" value="Android" data-invite="Your Google email"><span>Android</span></label>
+		</fieldset>
+		<div class="robot" data-cle="0x4AAAAAAHBfBSd9RnSciXte"></div>
+		<button>I’m in</button>
+		<p class="petit" role="status" data-rate="That didn’t work, please try again." data-choix="iPhone or Android?" data-google="On Android, use your Google email.">We’ll send you the beta link, then a note on launch day.</p>
+		<input class="piege" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
+		<input type="hidden" name="locale" value="en">
+	</form>
+	<p class="grand retour" id="merci" role="status" hidden>Confirm in the email we just sent you</p>
+	<p class="grand retour" id="oui" role="status" hidden>You’re in, see you soon!</p>
 </main>
+<footer><a href="en/privacy.html">Privacy</a><a href="en/legal.html">Legal notice</a></footer>
 </body>
 </html>

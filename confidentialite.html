@@ -2,23 +2,33 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff7094">
 <title>Confidentialité · Jelloon</title>
 <link rel="icon" href="images/icone-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-	<header class="page"><a href="./"><img src="images/icone-192.png" alt=""></a><a href="./">Jelloon</a><span class="langue"><a href="en/privacy.html" hreflang="en">English</a></span></header>
+	<a class="logo" href="./" aria-label="Jelloon"><img src="images/accueil/l0.webp" alt=""><img src="images/accueil/l1.webp" alt=""><img src="images/accueil/l2.webp" alt=""><img src="images/accueil/l3.webp" alt=""><img src="images/accueil/l4.webp" alt=""><img src="images/accueil/l5.webp" alt=""><img src="images/accueil/l6.webp" alt=""></a>
 	<h1>Politique de confidentialité</h1>
-	<p class="sous">Version du 21 décembre 2026.</p>
+	<p class="sous">Version du 24 décembre 2026.</p>
 
+	<div class="feuille">
 	<div class="carte">
-		<p><strong>En bref.</strong> Jelloon ne te demande ni ton nom, ni ton adresse mail, ni ton numéro de téléphone. Il est gratuit grâce à la publicité, fournie par Google (AdMob), et ne vend aucune donnée. Si tu es d'accord, il envoie des statistiques de jeu qui ne disent pas qui tu es, pour nous aider à améliorer le jeu, et la publicité peut être adaptée à tes centres d'intérêt. Tu peux changer d'avis à tout moment dans les réglages.</p>
+		<p><strong>En bref.</strong> Le jeu ne te demande ni ton nom, ni ton adresse mail, ni ton numéro de téléphone. Il est gratuit grâce à la publicité, fournie par Google (AdMob), et ne vend aucune donnée. Si tu es d'accord, il envoie des statistiques de jeu qui ne disent pas qui tu es, pour nous aider à améliorer le jeu, et la publicité peut être adaptée à tes centres d'intérêt. Tu peux changer d'avis à tout moment dans les réglages.</p>
 	</div>
 
 	<h2>Qui est responsable</h2>
-	<p>L'éditeur de Jelloon (studio Goatistan), dont l'identité et l'adresse figurent dans les <a href="mentions-legales.html">mentions légales</a>. Contact : <a href="mailto:contact@goatistan.com">contact@goatistan.com</a>.</p>
+	<p>L'éditeur de Jelloon (studio Goatistan), dont l'identité et l'adresse figurent dans les <a href="mentions-legales.html">mentions légales</a>. Contact : <!--email_off--><a href="mailto:contact@goatistan.com">contact@goatistan.com</a><!--/email_off-->.</p>
+
+	<h2>Tester la bêta et être prévenu de la sortie (sur ce site)</h2>
+	<p>Si tu t'inscris sur la page d'accueil du site, ton adresse e-mail et ton type de téléphone (iPhone ou Android) servent à deux choses : t'inviter à tester Jelloon avant sa sortie, puis t'écrire le jour de la sortie. Un premier e-mail te demande de confirmer ton inscription ; sans cette confirmation, nous ne t'écrivons pas. Base légale : ton consentement, que tu peux retirer à tout moment avec le lien de désinscription de chaque e-mail ou en nous écrivant.</p>
+	<p>L'inscription est gérée pour nous par Brevo (Sendinblue SAS, France), qui héberge ces données dans l'Union européenne. Sur Android, nous ajoutons aussi ton adresse à la liste des testeurs de Google Play : sans cela, Google ne t'ouvre pas la bêta. Sur iPhone, tu passes par un lien TestFlight et nous ne donnons pas ton adresse à Apple. Les adresses ne sont jamais vendues ni données à d'autres, et sont effacées partout au plus tard un mois après la sortie.</p>
+	<p>Quand tu commences à t'inscrire, Turnstile, un service de Cloudflare (États-Unis), vérifie que tu n'es pas un robot. Il reçoit pour cela l'adresse IP et des informations techniques sur le navigateur et l'appareil. Elles servent seulement à bloquer les robots, jamais à la publicité (<a href="https://www.cloudflare.com/turnstile-privacy-policy/">sa politique</a>).</p>
+	<p>Pendant la bêta, Apple (TestFlight) ou Google (Google Play) peuvent nous transmettre des rapports de plantage et les avis que tu choisis d'envoyer. Ils ne servent qu'à corriger et améliorer le jeu.</p>
 
 	<h2>Ce que le jeu garde sur ton téléphone</h2>
 	<p>Ta progression (scores, records, Voyage, trophées, statistiques affichées dans le jeu) et tes réglages sont enregistrés sur ton appareil. Ils n'en sortent pas, sauf dans les cas décrits ci-dessous. Désinstaller le jeu les efface.</p>
@@ -40,7 +50,7 @@
 	</ul>
 
 	<h2>Les réglages du jeu à distance</h2>
-	<p>Le jeu peut télécharger un petit fichier de réglages depuis notre serveur, pour ajuster le jeu sans mise à jour. Comme pour toute page web, le serveur voit l'adresse IP de l'appareil ; elle ne sert qu'à répondre et n'est gardée que dans les journaux techniques de l'hébergeur, GitHub (GitHub Pages, États-Unis), pour la sécurité de son service et selon ses propres règles. Rien d'autre n'est envoyé.</p>
+	<p>Le jeu peut télécharger un petit fichier de réglages depuis notre serveur, pour ajuster le jeu sans mise à jour. Comme pour toute page web, le serveur voit l'adresse IP de l'appareil ; elle ne sert qu'à répondre et n'est gardée que dans les journaux techniques de l'hébergeur, Cloudflare (États-Unis), pour la sécurité de son service et selon ses propres règles. Rien d'autre n'est envoyé.</p>
 
 	<h2>Publicité</h2>
 	<p>Jelloon est gratuit grâce à la publicité : une pub plein écran de temps en temps entre deux parties, jamais avant la sixième partie, et une vidéo que tu choisis de regarder pour reprendre une partie perdue. Les publicités sont fournies par Google (AdMob, Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande), qui les choisit et les affiche.</p>
@@ -57,13 +67,14 @@
 	<p>Jelloon n'est pas destiné aux enfants de moins de 13 ans, et nous ne collectons pas sciemment de données les concernant. Si tu penses qu'un enfant nous en a transmis, écris-nous : nous les effacerons.</p>
 
 	<h2>Tes droits</h2>
-	<p>Tu peux demander l'accès à tes données, leur rectification ou leur effacement, t'opposer à leur traitement ou retirer ton accord à tout moment, en écrivant à <a href="mailto:contact@goatistan.com">contact@goatistan.com</a>. Comme nous ne savons pas qui tu es, le plus simple pour arrêter tout envoi est de couper « Aider à améliorer le jeu » dans les réglages, et le plus sûr pour tout effacer de ton appareil est de désinstaller le jeu. Tu peux aussi saisir la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
+	<p>Tu peux demander l'accès à tes données, leur rectification ou leur effacement, t'opposer à leur traitement ou retirer ton accord à tout moment, en écrivant à <!--email_off--><a href="mailto:contact@goatistan.com">contact@goatistan.com</a><!--/email_off-->. Comme nous ne savons pas qui tu es, le plus simple pour arrêter tout envoi est de couper « Aider à améliorer le jeu » dans les réglages, et le plus sûr pour tout effacer de ton appareil est de désinstaller le jeu. Tu peux aussi saisir la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
 
 	<h2>Changements</h2>
 	<p>Si cette politique change, la nouvelle version est publiée ici, avec sa date.</p>
+	</div>
 
 	<footer>
-		<a href="./">Accueil</a><a href="conditions.html">Conditions d'utilisation</a><a href="mentions-legales.html">Mentions légales</a>
+		<a href="./">Accueil</a><a href="conditions.html">Conditions d'utilisation</a><a href="mentions-legales.html">Mentions légales</a><a href="en/privacy.html" hreflang="en">English</a>
 	</footer>
 </main>
 </body>

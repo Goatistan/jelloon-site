@@ -1,0 +1,63 @@
+/* L'accueil avant la sortie : le ciel du jeu, ses bulles, son logo, et une adresse à laisser. Rien ne vient d'ailleurs. */
+@font-face { font-family: Fredoka; src: url(polices/fredoka.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { height: 100%; background: #ff7094; -webkit-text-size-adjust: 100%; }
+body {
+	min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; overflow-x: hidden;
+	font: 700 17px/1.35 Fredoka, ui-rounded, system-ui, sans-serif; color: #fff; -webkit-tap-highlight-color: transparent;
+	background: radial-gradient(90vmax 70vmax at 30% 78%, rgba(255, 237, 178, .75), transparent 70%), linear-gradient(#ff7094, #ffa8a3 52%, #ffe6bd) no-repeat;
+}
+#ciel { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
+main { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(28px, 6vh, 56px); padding: 40px 20px 24px; pointer-events: none; }
+form, footer a { pointer-events: auto; }
+
+/* le logo : 1em = 100 unités du dessin de la lettre (main/lettres.lua), en arc comme dans le jeu */
+h1 { position: relative; display: flex; font-size: min(14.3vw, 118px, 19vh); filter: drop-shadow(0 .1em .12em rgba(120, 20, 70, .22)); }
+h1 span { position: relative; width: .81em; height: 1.36em; transform: translateY(var(--y)) rotate(var(--a)); }
+h1 img { position: absolute; left: 50%; top: -.2em; height: 1.76em; max-width: none; pointer-events: auto; cursor: pointer; translate: -50% 0; animation: arrive .8s calc(var(--i) * 70ms + .1s) backwards cubic-bezier(.3, 1.7, .5, 1), flotte 4.5s calc(var(--i) * -.55s) infinite ease-in-out; }
+h1 img.presse { animation: gelee .6s, flotte 4.5s calc(var(--i) * -.55s) infinite ease-in-out; }
+h1 span:nth-child(1) { --i: 0; --y: .2em; --a: -9deg; width: .76em; }
+h1 span:nth-child(2) { --i: 1; --y: .08em; --a: -6deg; width: .86em; }
+h1 span:nth-child(3) { --i: 2; --y: .01em; --a: -3deg; }
+h1 span:nth-child(4) { --i: 3; --y: -.02em; --a: 0deg; }
+h1 span:nth-child(5) { --i: 4; --y: .01em; --a: 3deg; width: 1.01em; }
+h1 span:nth-child(6) { --i: 5; --y: .08em; --a: 6deg; width: 1.01em; }
+h1 span:nth-child(7) { --i: 6; --y: .2em; --a: 9deg; width: .94em; }
+/* la pastille de la bêta, collée au bas du logo comme un autocollant (Maxime, 24/12/2026) ; à retirer le jour de la sortie */
+.beta { position: absolute; right: -.06em; bottom: -1.35em; padding: .3em .72em .26em; border: .13em solid #fff; border-radius: 9em; font-size: .25em; line-height: 1; letter-spacing: .06em; color: #fff; background: linear-gradient(#9b6bff, #6f35ee); box-shadow: 0 0 0 .15em #731052, 0 .3em 0 .1em #731052; rotate: -7deg; animation: arrive .7s .75s backwards cubic-bezier(.3, 1.7, .5, 1); }
+@keyframes arrive { from { opacity: 0; scale: .3; } }
+@keyframes flotte { 50% { transform: translateY(-.05em); } }
+@keyframes gelee { 0% { scale: 1; } 25% { scale: 1.16 .82; } 50% { scale: .9 1.12; } 75% { scale: 1.05 .96; } 100% { scale: 1; } }
+
+form { width: 100%; max-width: 470px; text-align: center; }
+form > input[type=email], .choix, form > button { max-width: 380px; }
+.grand { paint-order: stroke fill; -webkit-text-stroke: .26em #731052; stroke-linejoin: round; text-wrap: balance; }
+.grand { font-size: clamp(23px, 6.4vw, 31px); line-height: 1.2; }
+.retour { text-align: center; max-width: 15em; }
+.petit { margin-top: 20px; text-wrap: balance; font-size: 16px; color: #731052; paint-order: stroke fill; -webkit-text-stroke: .3em #fff1e2; stroke-linejoin: round; } /* lisible même devant une bulle */
+/* iPhone ou Android, après l'e-mail (Maxime, 24/12/2026) : deux pastilles blanches ; le doré reste au seul bouton */
+.choix { display: flex; justify-content: center; gap: 10px; margin: 18px auto 0; padding: 0; border: 0; min-width: 0; }
+.choix.oubli { animation: gelee .6s; }
+.choix legend, .choix input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.choix label { position: relative; flex: 1; cursor: pointer; touch-action: manipulation; }
+.choix span { display: block; min-width: 124px; padding: 0 22px; font-size: 18px; line-height: 48px; border-radius: 99px; color: #731052; background: rgba(255, 255, 255, .72); box-shadow: 0 4px 0 rgba(115, 16, 82, .18); transition: transform .1s, background .15s, color .15s; }
+.choix label:hover span { background: #fff; }
+.choix label:active span { transform: translateY(3px); }
+.choix input:checked + span { color: #fff; background: #731052; }
+.choix input:focus-visible + span { outline: 3px solid #731052; outline-offset: 3px; }
+input[type=email] { display: block; width: 100%; height: 64px; margin: 20px auto 0; padding: 0 22px; border: 0; border-radius: 99px; text-align: center; background: #fff; box-shadow: 0 6px 0 rgba(115, 16, 82, .22), 0 18px 40px rgba(115, 16, 82, .2); font: inherit; font-size: 19px; color: #4a0f38; }
+input[type=email]:focus { outline: 4px solid #731052; outline-offset: 2px; }
+input[type=email]::placeholder { color: #8f5f80; opacity: 1; }
+.robot { display: flex; justify-content: center; }
+.robot.doute { margin-top: 18px; }
+button { display: block; width: 100%; height: 62px; margin: 18px auto 0; padding: 0 24px; border: 0; border-radius: 99px; font: inherit; font-size: 22px; white-space: nowrap; color: #4a2300; cursor: pointer; touch-action: manipulation; background: linear-gradient(#ffdf63, #ffc12b); box-shadow: inset 0 2px 0 #ffefa6, 0 5px 0 #d98a12; transition: transform .1s, box-shadow .1s; }
+button:hover { background: linear-gradient(#ffe678, #ffca45); }
+button:active { transform: translateY(4px); box-shadow: inset 0 2px 0 #ffefa6, 0 1px 0 #d98a12; }
+button:focus-visible { outline: 3px solid #731052; outline-offset: 2px; }
+.piege { position: absolute; left: -9999px; }
+
+footer { position: relative; display: flex; flex-wrap: wrap; justify-content: center; padding: 0 12px max(12px, env(safe-area-inset-bottom)); pointer-events: none; }
+footer a { padding: 12px; font-size: 15px; color: #731052; text-decoration: none; }
+footer a:hover, footer a:focus-visible { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { h1 img, h1 img.presse, .beta, .choix.oubli { animation: none; } }
