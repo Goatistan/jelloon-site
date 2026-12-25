@@ -21,7 +21,7 @@ h1::after { opacity: .2; }
 h1 img { -webkit-touch-callout: none; position: relative; z-index: 1; display: block; width: 100%; height: auto; cursor: pointer; pointer-events: auto; animation: arrive .8s .1s backwards cubic-bezier(.3, 1.7, .5, 1), flotte 4.5s infinite ease-in-out; }
 h1 img.presse { animation: gelee .6s, flotte 4.5s infinite ease-in-out; }
 /* la pastille de la bêta, collée au bas du logo comme un autocollant (Maxime, 24/12/2026) ; à retirer le jour de la sortie */
-.beta { position: absolute; z-index: 2; right: -.06em; bottom: .95em; padding: .3em .72em .26em; border: .13em solid #fff; border-radius: 9em; font-size: .25em; line-height: 1; letter-spacing: .06em; color: #fff; background: linear-gradient(#9b6bff, #6f35ee); box-shadow: 0 0 0 .15em #731052, 0 .3em 0 .1em #731052; rotate: -7deg; animation: arrive .7s .75s backwards cubic-bezier(.3, 1.7, .5, 1); }
+.beta { position: absolute; z-index: 2; right: 0; bottom: 1.9em; padding: .3em .72em .26em; border: .13em solid #fff; border-radius: 9em; font-size: .25em; line-height: 1; letter-spacing: .06em; color: #fff; background: linear-gradient(#9b6bff, #6f35ee); box-shadow: 0 0 0 .15em #731052, 0 .3em 0 .1em #731052; rotate: -7deg; animation: arrive .7s .75s backwards cubic-bezier(.3, 1.7, .5, 1); }
 @keyframes arrive { from { opacity: 0; scale: .3; } }
 @keyframes ombre { from { opacity: 0; } }
 @keyframes flotte { 50% { transform: translateY(-.05em); } }
