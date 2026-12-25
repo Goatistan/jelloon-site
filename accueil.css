@@ -5,13 +5,13 @@
 /* Safari peint ses barres avec le fond de html (le bas du ciel) et, en haut, avec la bande fixe : jamais de rose en bas (Maxime, 25/12/2026) */
 html { background: #ffe6bd; -webkit-text-size-adjust: 100%; }
 body {
-	min-height: 100vh; min-height: 100lvh; padding-bottom: calc(100lvh - 100svh); position: relative; display: flex; flex-direction: column; overflow-x: hidden;
+	min-height: 100vh; min-height: 100svh; position: relative; /* juste l'écran : rien à faire défiler (Maxime, 25/12/2026) */ display: flex; flex-direction: column; overflow-x: hidden;
 	font: 700 17px/1.35 Fredoka, ui-rounded, system-ui, sans-serif; color: #fff; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; /* on touche les bulles : rien ne se sélectionne */
 	background: radial-gradient(90vmax 70vmax at 30% 78%, rgba(255, 237, 178, .75), transparent 70%), linear-gradient(#ff7094, #ffa8a3 52%, #ffe6bd) no-repeat;
 }
 #haut { position: fixed; inset: 0 0 auto; z-index: 0; height: 12px; background-color: #ff7094; pointer-events: none; } /* un vrai élément, et pas moins haut : sinon Safari l'ignore */
 #ciel { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
-@media (hover: none) { #ciel { position: absolute; inset: 0 0 auto; height: 100lvh; -webkit-mask-image: linear-gradient(#000 calc(100% - 70px), transparent); mask-image: linear-gradient(#000 calc(100% - 70px), transparent); } } /* au téléphone, le ciel passe sous la barre du navigateur et s'y efface */
+@media (hover: none) { #ciel { position: absolute; -webkit-mask-image: linear-gradient(#000 calc(100% - 70px), transparent); mask-image: linear-gradient(#000 calc(100% - 70px), transparent); } } /* au téléphone, les bulles s'effacent juste avant la barre du navigateur */
 main { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(28px, 6vh, 56px); padding: 40px 20px 24px; pointer-events: none; overflow-x: clip; } /* l'ombre du logo dépasse de l'écran : sans « clip », Safari élargit la page quand le clavier s'ouvre */
 form, footer a { pointer-events: auto; }
 input { -webkit-user-select: text; user-select: text; }
