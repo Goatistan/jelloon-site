@@ -22,7 +22,7 @@
 		for (let i = 0; i < 90; i++) avancer(1 / 30) // elles se sont déjà écartées à la première image
 	}
 	function taille() {
-		const l = innerWidth, h = innerHeight, d = Math.min(devicePixelRatio || 1, 2)
+		const l = toile.clientWidth, h = toile.clientHeight, d = Math.min(devicePixelRatio || 1, 2)
 		if (l === L && h < H && H - h < 420 && document.activeElement.tagName === 'INPUT') return // le clavier du téléphone
 		const neuf = !L || Math.abs(l - L) > 80
 		L = l; H = h; toile.width = L * d; toile.height = H * d; g.setTransform(d, 0, 0, d, 0, 0)
@@ -102,7 +102,8 @@
 	document.documentElement.addEventListener('pointerleave', () => { doigt = null })
 	toile.addEventListener('click', e => {
 		if (calme.matches) return
-		for (let i = bulles.length - 1; i >= 0; i--) { const b = bulles[i]; if (!b.loin && Math.hypot(b.x - e.clientX, b.y - e.clientY) < b.r * 1.05) return eclater(b) }
+		const haut = toile.getBoundingClientRect().top // au téléphone, le ciel défile avec la page
+		for (let i = bulles.length - 1; i >= 0; i--) { const b = bulles[i]; if (!b.loin && Math.hypot(b.x - e.clientX, b.y - e.clientY + haut) < b.r * 1.05) return eclater(b) }
 	})
 
 	taille(); marche()
