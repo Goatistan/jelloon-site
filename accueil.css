@@ -18,7 +18,7 @@ input { -webkit-user-select: text; user-select: text; }
 
 /* le logo (tools/dessins/logo) : 1em = un septième de sa largeur ; son ombre, comme dans le jeu : une incrustation (overlay), et un peu de noir */
 h1 { position: relative; width: 7em; font-size: min(13vw, 112px, 14vh); }
-h1::before, h1::after { content: ''; position: absolute; left: -5.96%; top: -6.45%; width: 111.93%; height: 126.88%; background: url(images/logo-ombre.webp) 0 0 / 100% 100%; animation: ombre .8s .1s backwards; }
+h1::before, h1::after { content: ''; position: absolute; left: -6.12%; top: -6.45%; width: 112.24%; height: 126.88%; background: url(images/logo-ombre.webp) 0 0 / 100% 100%; animation: ombre .8s .1s backwards; }
 h1::before { mix-blend-mode: overlay; opacity: .5; }
 h1::after { opacity: .2; }
 h1 img { -webkit-touch-callout: none; position: relative; z-index: 1; display: block; width: 100%; height: auto; animation: arrive .8s .1s backwards cubic-bezier(.3, 1.7, .5, 1), flotte 4.5s infinite ease-in-out; }

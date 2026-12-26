@@ -18,7 +18,7 @@ body::after {
 main { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; padding: 36px 20px max(20px, env(safe-area-inset-bottom)); text-align: center; }
 /* le logo de l'accueil, en petit, avec son ombre */
 .logo { position: relative; display: inline-block; font-size: min(8.5vw, 44px); line-height: 0; border-radius: .4em; transition: scale .25s cubic-bezier(.3, 1.7, .5, 1); }
-.logo::before, .logo::after { content: ''; position: absolute; left: -5.96%; top: -6.45%; width: 111.93%; height: 126.88%; background: url(images/logo-ombre.webp) 0 0 / 100% 100%; }
+.logo::before, .logo::after { content: ''; position: absolute; left: -6.12%; top: -6.45%; width: 112.24%; height: 126.88%; background: url(images/logo-ombre.webp) 0 0 / 100% 100%; }
 .logo::before { mix-blend-mode: overlay; opacity: .5; }
 .logo::after { opacity: .2; }
 .logo:hover { scale: 1.05; } .logo:active { scale: .96; }
