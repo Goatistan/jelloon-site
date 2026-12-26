@@ -22,12 +22,14 @@
 		for (let i = 0; i < 90; i++) avancer(1 / 30) // elles se sont déjà écartées à la première image
 	}
 	function taille() {
+		if (getComputedStyle(toile).position === 'static') return // le style n'est pas encore là : Safari mesurait 300 x 150, et les bulles s'étiraient sur tout l'écran (vu par Maxime, 26/12/2026)
 		const l = toile.clientWidth, h = toile.clientHeight, d = Math.min(devicePixelRatio || 1, 2)
-		if (l === L && h < H && H - h < 420 && document.activeElement.tagName === 'INPUT') return // le clavier du téléphone
+		if (l === L && h === H && toile.width === Math.floor(l * d)) return
+		if (matchMedia('(hover: none)').matches && l === L && h < H && H - h < 420 && document.activeElement.tagName === 'INPUT') return // le clavier du téléphone
 		const neuf = !L || Math.abs(l - L) > 80
 		L = l; H = h; toile.width = L * d; toile.height = H * d; g.setTransform(d, 0, 0, d, 0, 0)
 		if (neuf) remplir()
-		if (calme.matches) dessiner()
+		dessiner() // changer la taille efface le canvas
 	}
 
 	function avancer(dt) {
@@ -88,7 +90,7 @@
 		Object.assign(b, naitre(b.k, false))
 	}
 	// l'inscription a marché : une volée de gouttes monte du bas
-	function feter() { for (let i = 0; i < 130; i++) gouttes.push({ x: L * hasard(.05, .95), y: H + hasard(0, 80), vx: hasard(-90, 90), vy: -hasard(.7, 1.55) * Math.max(H, 600), poids: 620, r: hasard(4, 13), c: teinte(5), vie: 1, duree: hasard(1.8, 3) }) }
+	function feter() { if (!L) return void requestAnimationFrame(feter); for (let i = 0; i < 130; i++) gouttes.push({ x: L * hasard(.05, .95), y: H + hasard(0, 80), vx: hasard(-90, 90), vy: -hasard(.7, 1.55) * Math.max(H, 600), poids: 620, r: hasard(4, 13), c: teinte(5), vie: 1, duree: hasard(1.8, 3) }) }
 
 	function image1(t) {
 		const dt = Math.min((t - avant) / 1000, 1 / 30); avant = t
@@ -97,7 +99,7 @@
 	}
 	function marche() { cancelAnimationFrame(boucle); if (calme.matches || document.hidden) return dessiner(); avant = performance.now(); boucle = requestAnimationFrame(image1) }
 
-	addEventListener('resize', taille); document.addEventListener('visibilitychange', marche); calme.addEventListener('change', marche)
+	addEventListener('resize', taille); new ResizeObserver(taille).observe(toile); document.addEventListener('visibilitychange', marche); calme.addEventListener('change', marche)
 	addEventListener('pointermove', e => { if (e.pointerType === 'mouse') doigt = { x: e.clientX, y: e.clientY } })
 	document.documentElement.addEventListener('pointerleave', () => { doigt = null })
 	toile.addEventListener('click', e => {
